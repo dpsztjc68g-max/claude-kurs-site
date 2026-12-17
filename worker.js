@@ -23,7 +23,7 @@ function cfg(env) {
     course: env.COURSE_CHAT_ID || "",
     phone: env.KASPI_PHONE || "8 705 184 15 56",
     name: env.KASPI_NAME || "Аякоз А.",
-    price: env.PRICE || "3 990 ₸",
+    price: env.PRICE || "2 990 ₸",
     old: env.OLD_PRICE || "10 000 ₸",
     manager: env.MANAGER || "@Damesh2001",
     site: env.SITE_URL || "",
