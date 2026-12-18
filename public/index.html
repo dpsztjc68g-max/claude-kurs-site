@@ -362,7 +362,7 @@ const dots=document.getElementById('dots');
 dots.innerHTML=works.map((_,k)=>`<i class="${k?'':'on'}"></i>`).join('');
 gal.addEventListener('scroll',()=>{const w=gal.firstElementChild.offsetWidth+14;const k=Math.round(gal.scrollLeft/w);[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===k))},{passive:true});
 
-const prog=['Трендтегі Reels монтажы','Субтитр мен музыка қосу','Қозғалмалы мәтін мен эффектілер','Таргетке жарнама ролик','Бір видеодан бірнеше Reels','Мультфильм және сериал','2D және 3D монтаж','Презентация жасау','Сайт пен шақырту жасау','Claude-қа скилл орнату (GitHub шаблондарымен)'];
+const prog=['Reels монтажы — CapCut-сыз','Субтитр, музыка, эффектілер','Таргетке жарнама ролик','Мультфильм және сериал','ҚМЖ жазу','Презентация мен слайд','Баннер, мұқаба, пост','Сабаққа арналған ойындар','Сайт пен той шақыртуы','Claude-қа скилл орнату (GitHub шаблондарымен)'];
 document.getElementById('prog').innerHTML=prog.map((p,i)=>`<div class="rv"><b>${String(i+1).padStart(2,'0')}</b>${p}</div>`).join('');
 const who=['Блогерлер','Студенттер','Үйдегі аналар','Кәсіпкерлер','SMM, таргетологтар','Контент жүргізетіндер','AI-ды жаңадан бастаушылар'];
 document.getElementById('who').innerHTML=who.map(w=>`<span>${w}</span>`).join('');
