@@ -249,7 +249,7 @@ nav{top:38px}
 <nav><div class="wrap">
   <a class="logo" href="#top">Claude <b>монтаж</b></a>
   <div class="links"><a href="#works">Жұмыстар</a><a href="#program">Бағдарлама</a><a href="#faq">Сұрақтар</a></div>
-  <a class="btn" href="#buy">Курсқа қосылу</a>
+  <a class="btn" data-go href="https://t.me/damesh_claude_kurs_bot" target="_blank" rel="noopener">Курсқа қосылу</a>
 </div></nav>
 
 <header class="band hero2" id="top"><div class="wrap">
@@ -257,7 +257,7 @@ nav{top:38px}
   <h1>Claude-пен <span>видео монтаж</span> жасауды үйреніңіз</h1>
   <p class="sub">📱 Ноутбуксыз, тек телефонмен</p>
   <div class="cta">
-    <a class="btn" href="#buy">Курсқа қосылу →</a>
+    <a class="btn" data-go href="https://t.me/damesh_claude_kurs_bot" target="_blank" rel="noopener">Курсқа қосылу →</a>
     <div class="price"><small>Бүгінгі баға жеңілдікпен</small><s class="old">10 000 ₸</s>2 990 ₸</div>
   </div>
 </div></header>
@@ -268,7 +268,7 @@ nav{top:38px}
 </div>
   <div class="rail" id="gal"></div>
   <div class="dots" id="dots"></div>
-  <div class="mid"><a class="btn" href="#buy">Мен де осылай жасағым келеді →</a></div>
+  <div class="mid"><a class="btn" data-go href="https://t.me/damesh_claude_kurs_bot" target="_blank" rel="noopener">Мен де осылай жасағым келеді →</a></div>
 </section>
 
 <section class="band" id="program" style="background:var(--bg2)"><div class="wrap">
@@ -315,7 +315,7 @@ nav{top:38px}
   <span><button class="ofl">Жария оферта</button> · <a href="https://instagram.com/damesh_tauassarova">Instagram</a></span>
 </div></footer>
 
-<div class="sticky" id="sticky"><div><s class="old">10 000 ₸</s> <b>2 990 ₸</b><span class="t" data-ts></span></div><a class="btn" href="#buy">Қосылу</a></div>
+<div class="sticky" id="sticky"><div><s class="old">10 000 ₸</s> <b>2 990 ₸</b><span class="t" data-ts></span></div><a class="btn" data-go href="https://t.me/damesh_claude_kurs_bot" target="_blank" rel="noopener">Қосылу</a></div>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Видео"><button class="x" id="lbx" aria-label="Жабу">✕</button><video id="lbv" controls playsinline></video></div>
 
@@ -399,6 +399,7 @@ const ok=document.getElementById('ok'),pay=document.getElementById('pay'),note=d
 pay.href=BOT_URL;pay.target='_blank';pay.rel='noopener';
 ok.addEventListener('change',()=>{pay.setAttribute('aria-disabled',ok.checked?'false':'true');note.textContent=''});
 pay.addEventListener('click',e=>{if(!ok.checked){e.preventDefault();note.textContent='Офертамен келісуді белгілеңіз ☝️';return}try{fbq('track','InitiateCheckout',{value:2990,currency:'KZT'});fbq('track','Lead',{value:2990,currency:'KZT'})}catch(_){}});
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',()=>{try{fbq('track','InitiateCheckout',{value:2990,currency:'KZT'});fbq('track','Lead',{value:2990,currency:'KZT'})}catch(_){}}));
 document.getElementById('wa').addEventListener('click',()=>{try{fbq('track','Contact')}catch(_){}});
 
 let end;try{end=+localStorage.getItem('cl_t_end')}catch(_){}
