@@ -404,7 +404,7 @@ document.getElementById('wa').addEventListener('click',()=>{try{fbq('track','Con
 let end;try{end=+localStorage.getItem('cl_t_end')}catch(_){}
 if(!end||end<Date.now()-864e5){end=Date.now()+300000;try{localStorage.setItem('cl_t_end',end)}catch(_){}}
 const els=document.querySelectorAll('[data-t]'),tt=document.querySelectorAll('[data-tt]'),st2=document.querySelector('[data-ts]');
-const tick=()=>{const s=Math.max(0,Math.round((end-Date.now())/1000));const v=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');els.forEach(t=>t.querySelector('b').textContent=v);tt.forEach(t=>t.textContent=v);if(st2)st2.textContent=s?'🎁 '+v:'';};
+const tick=()=>{if(end<=Date.now()){end=Date.now()+300000;try{localStorage.setItem('cl_t_end',end)}catch(_){}}const s=Math.max(0,Math.round((end-Date.now())/1000));const v=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');els.forEach(t=>t.querySelector('b').textContent=v);tt.forEach(t=>t.textContent=v);if(st2)st2.textContent=s?'🎁 '+v:'';};
 tick();setInterval(tick,1000);
 
 const st=document.getElementById('sticky'),buy=document.getElementById('buy');
